@@ -13,6 +13,52 @@
   <link rel="stylesheet" href="style.css">
 
 
+  <!-- חמש ההרצאות בשורה אחת במחשב, גם אם קובץ העיצוב טרם התעדכן -->
+  <style>
+    .topics-section .topics-grid {
+      display: grid !important;
+      align-items: stretch;
+    }
+    .topics-section .topic-card {
+      width: 100%;
+      min-width: 0;
+      box-sizing: border-box;
+    }
+    @media (min-width: 1001px) {
+      .topics-section > .container {
+        width: 96% !important;
+        max-width: 1640px !important;
+      }
+      .topics-section .topics-grid {
+        grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+        gap: clamp(12px, 1.4vw, 24px) !important;
+      }
+      .topics-section .topic-card {
+        padding: 30px clamp(12px, 1.35vw, 24px) !important;
+      }
+      .topics-section .topic-card h3 {
+        font-size: clamp(20px, 1.6vw, 29px) !important;
+        line-height: 1.55;
+      }
+      .topics-section .topic-card p {
+        font-size: clamp(16px, 1.12vw, 18px) !important;
+      }
+    }
+    @media (min-width: 651px) and (max-width: 1000px) {
+      .topics-section .topics-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+    }
+    @media (max-width: 650px) {
+      .topics-section .topics-grid { grid-template-columns: minmax(0, 1fr) !important; }
+    }
+    .org-logo-frame img[alt="לוגו בזק"] {
+      width: 132px;
+      max-height: 132px;
+      height: auto;
+    }
+    @media (max-width: 600px) {
+      .org-logo-frame img[alt="לוגו בזק"] { max-height: 104px; }
+    }
+  </style>
 </head>
 
 <body>

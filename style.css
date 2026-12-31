@@ -389,10 +389,15 @@ p {
   background-color: #f8fbfa;
 }
 
+.topics-section > .container {
+  width: 96%;
+  max-width: 1640px;
+}
+
 .topics-grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 26px;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: clamp(12px, 1.5vw, 26px);
   align-items: stretch;
 }
 
@@ -405,7 +410,7 @@ p {
     #f1faf7
   );
   border-radius: 28px;
-  padding: 34px 28px;
+  padding: 30px clamp(12px, 1.45vw, 26px);
   box-shadow:
     0 14px 34px rgba(64, 46, 38, 0.08),
     inset 0 0 0 1px rgba(105, 190, 175, 0.14);
@@ -441,14 +446,15 @@ p {
 }
 
 .topic-card h3 {
-  font-size: 29px;
+  font-size: clamp(20px, 1.65vw, 29px);
+  line-height: 1.55;
   color: #2f7a70;
   margin-bottom: 16px;
   font-weight: 800;
 }
 
 .topic-card p {
-  font-size: 18px;
+  font-size: clamp(16px, 1.12vw, 18px);
   color: #4a3f39;
   line-height: 1.9;
 }
@@ -658,7 +664,12 @@ p {
 
 /* התאמה למסכים בינוניים */
 
-@media (max-width: 1100px) {
+@media (max-width: 1000px) {
+  .topics-section > .container {
+    width: 90%;
+  }
+  .topic-card h3 { font-size: 25px; }
+  .topic-card p { font-size: 18px; }
   .topics-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -885,4 +896,14 @@ p {
 @media (max-width:600px) {
  .organizations-grid .org-card:nth-child(1) .org-logo-frame img { max-height: 107px; }
  .organizations-grid .org-card:nth-child(6) .org-logo-frame img { max-height: 107px; }
+}
+
+/* הלוגו הרשמי של בזק מוטמע ב-HTML, ללא תלות בתיקיית התמונות. */
+.org-logo-frame img[alt="לוגו בזק"] {
+  width: 132px;
+  height: auto;
+  max-height: 132px;
+}
+@media (max-width: 600px) {
+  .org-logo-frame img[alt="לוגו בזק"] { max-height: 104px; }
 }
